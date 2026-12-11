@@ -22,3 +22,16 @@ test('preserves structured evidence as inert text', () => {
     assert.equal(graph.nodes.find(n => n.kind === 'finding').label, JSON.stringify(finding))
     assert.equal(graph.edges.length, 1)
 })
+
+test('canonicalizes object key order without conflating strings and objects', () => {
+    const graph = buildThreatGraph([{ findings: [{ a: 1, b: 2 }, { b: 2, a: 1 }, '{"a":1,"b":2}'] }])
+    assert.equal(graph.nodes.filter(n => n.kind === 'finding').length, 2)
+    assert.equal(graph.edges.length, 2)
+})
+test('omits analyzer nodes when no usable findings exist', () => {
+    assert.deepEqual(buildThreatGraph([{ findings: [null, '', '  ', 42] }]), { nodes: [], edges: [] })
+})
+test('trims surrounding whitespace from string findings', () => {
+    const graph = buildThreatGraph([{ findings: [' example.test ', 'example.test'] }])
+    assert.equal(graph.edges.length, 1)
+})
