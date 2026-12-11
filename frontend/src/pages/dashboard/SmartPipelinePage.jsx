@@ -1,3 +1,4 @@
+import ThreatExplorer from '../../components/threat-explorer/ThreatExplorer'
 import { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -298,6 +299,7 @@ export default function SmartPipelinePage() {
                 analyzersRun: analyzerKeysForUi.length,
                 filesProcessed: files.length > 0 || textInput.trim() ? 1 : 0,
                 findings: totalFindings,
+                findingsSummary,
                 riskScore: Math.round(boundedRisk * 10),
                 orchestratorRisk: boundedRisk,
                 timestamp: new Date().toLocaleString(),
@@ -671,6 +673,8 @@ export default function SmartPipelinePage() {
                                 ))}
                             </div>
                         </motion.div>
+
+                        {results && <ThreatExplorer summary={results.findingsSummary} />}
 
                         {/* ─── Incident Report ─── */}
                         <AnimatePresence>
